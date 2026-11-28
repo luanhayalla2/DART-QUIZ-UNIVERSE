@@ -1,0 +1,32 @@
+[
+  {
+    "nome": "luan",
+    "pontuacao": 120,
+    "xp": 120,
+    "moedas": 12
+  },
+  {
+    "nome": "hayalla",
+    "pontuacao": 120,
+    "xp": 120,
+    "moedas": 12
+  },
+  {
+    "nome": "HAYALLA",
+    "pontuacao": 70,
+    "xp": 70,
+    "moedas": 7
+  },
+  {
+    "nome": "LU\u0000 HAYALLA",
+    "pontuacao": 30,
+    "xp": 30,
+    "moedas": 3
+  },
+  {
+    "nome": "LUAN",
+    "pontuacao": 20,
+    "xp": 20,
+    "moedas": 2
+  }
+]

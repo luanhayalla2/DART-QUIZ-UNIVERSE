@@ -1,6 +1,8 @@
+import 'dart:io';
 import 'package:dart_quiz_universe/models/jogador.dart';
 import 'package:dart_quiz_universe/models/ranking.dart';
 import 'package:dart_quiz_universe/utils/persistence.dart';
+import 'package:dart_quiz_universe/utils/ansi_colors.dart';
 
 class RankingService {
   static const String _filePath = 'ranking.json';
@@ -41,4 +43,20 @@ class RankingService {
     ranking.sort((a, b) => b.pontuacao.compareTo(a.pontuacao));
     saveRanking(ranking);
   }
+
+  /// Exibe o ranking geral no terminal formatado com cores.
+  static void exibirRanking() {
+    final ranking = loadRanking();
+    stdout.writeln('\n' + AnsiColors.bold + '=== RANKING GERAL ===' + AnsiColors.reset);
+    if (ranking.isEmpty) {
+      stdout.writeln('Nenhum jogador registrado no ranking ainda.');
+    } else {
+      for (var i = 0; i < ranking.length; i++) {
+        final r = ranking[i];
+        stdout.writeln('${i + 1}º - ${r.nome} | Pontos: ${r.pontuacao} | XP: ${r.xp} | Moedas: ${r.moedas}');
+      }
+    }
+    stdout.writeln('=====================\n');
+  }
 }
+

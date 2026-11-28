@@ -1,4 +1,5 @@
-enum Dificuldade { facil, medio, dificil, especialista }
+enum Dificuldade { facil, media, dificil, especialista }
+
 
 class Pergunta {
   final String enunciado;

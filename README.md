@@ -1,141 +1,138 @@
 # DART QUIZ UNIVERSE
 
-## 🎯 Visão geral
+## 🎯 Visão Geral
 
-**DART QUIZ UNIVERSE** é um aplicativo de linha de comando (CLI) desenvolvido em **Dart** que oferece quizzes interativos em diversas categorias temáticas. O jogo inclui múltiplos modos de partida, um sistema de progressão com XP, moedas e ranking persistido, além de uma interface colorida utilizando códigos ANSI.
+**DART QUIZ UNIVERSE** é um jogo interativo de perguntas e respostas executado diretamente no terminal (CLI), desenvolvido em **Dart**. O projeto conta com múltiplos modos de jogo, consulta de ranking persistente em JSON, validação estrita de entradas, sistema de pontuação com XP e moedas, além de estilização com cores ANSI.
 
 ---
 
-## 📦 Funcionalidades principais
+## 📦 Funcionalidades
 
-- **Categorias**: Geral, Gamer, Futebol, Tecnologia, entre outras (≥10 perguntas por categoria).
-- **Modos de jogo**:
-  - `Clássico` – todas as perguntas da categoria.
-  - `Sobrevivência` – o jogo termina ao primeiro erro (placeholder).
-  - `Desafio` – futuro: limite de tempo ou pontuação alvo.
-  - `Aleatório` – perguntas embaralhadas (placeholder).
-  - `Duelo` – jogador vs IA (placeholder).
-- **Progressão**: XP, moedas, conquistas e ranking armazenados em `ranking.json`.
-- **UI aprimorada**: cores ANSI, mensagens em negrito e avisos.
-- **Testes automatizados**: cobertura completa de serviços e lógica de jogo.
-- **CI/CD**: workflow GitHub Actions para análise, teste e publicação.
+- **Identificação do Jogador:** Cadastro com validação para impedir nomes vazios.
+- **Menu Principal (Opções 0 a 7):**
+  - `0 - Sair`: Encerra o jogo.
+  - `1 - Clássico`: Joga todas as perguntas cadastradas.
+  - `2 - Sobrevivência`: Modo de alta dificuldade *(placeholder - fallback clássico)*.
+  - `3 - Desafio`: Modo de tempo/pontuação *(placeholder - fallback clássico)*.
+  - `4 - Aleatório`: Perguntas em ordem aleatória *(placeholder - fallback clássico)*.
+  - `5 - Duelo`: Confronto direto *(placeholder - fallback clássico)*.
+  - `6 - Extra`: Modo especial *(placeholder - fallback clássico)*.
+  - `7 - Ver Ranking`: Exibe a tabela de classificação com pontuações, XP e moedas dos jogadores registrados.
+- **Validação Rigorosa de Entradas:**
+  - **Menu de Modos:** Apenas números de `0` a `7` são aceitos. Qualquer símbolo ou caractere inválido aciona um aviso em vermelho.
+  - **Respostas das Perguntas:** Apenas as letras `A`, `B`, `C` ou `D` são aceitas. Números e símbolos são rejeitados com aviso específico: *"Apenas letras (A, B, C ou D) são opções válidas. Números e símbolos não são aceitos"*.
+- **Tela de Resultados e Opção de Continuar:**
+  - Exibe resumo da partida: acertos, pontuação acumulada e percentual de aproveitamento com classificação de desempenho.
+  - Atualiza automaticamente o arquivo `ranking.json`.
+  - **Menu pós-resultado:**
+    - `1` - Continuar (retorna diretamente à tela de escolha de modo mantendo os pontos acumulados).
+    - `0` - Sair da aplicação.
 
 ---
 
 ## 🛠️ Tecnologias
 
-- **Dart SDK ≥3.5**
-- **Pub** – gerenciamento de dependências
-- **Test** – framework de testes unitários
-- **ANSI Escape Codes** – UI no terminal
-- **GitHub Actions** – CI automatizada
+- **Dart SDK ≥ 3.5**
+- **ANSI Escape Codes** para interface colorida no terminal
+- **dart:io** e **dart:convert** para I/O e persistência JSON
+- **dart test** para testes unitários
 
 ---
 
-## 📂 Estrutura do projeto
+## 📂 Estrutura do Projeto
 
 ```
 DART QUIZ UNIVERSE/
-│   README.md                 # <‑‑ este arquivo
-│   pubspec.yaml              # definição do pacote
-│   .gitignore                # arquivos a ignorar no Git
+│   README.md                 # Documentação do projeto
+│   pubspec.yaml              # Dependências e metadados
+│   ranking.json              # Base de dados do ranking persistente
+│   .gitignore                # Arquivos ignorados pelo Git
 │
 ├───bin/
-│       dart_quiz_universe.dart   # ponto de entrada da aplicação
+│       dart_quiz_universe.dart   # Ponto de entrada (Loop principal e menus)
 │
 ├───lib/
-│   ├───models/
-│   │       jogador.dart
-│   │       pergunta.dart
-│   │       modo_jogo.dart
-│   │       ranking.dart
-│   ├───services/
-│   │       quiz_service.dart
-│   │       ranking_service.dart
-│   │       survival_mode.dart      # placeholder
-│   │       challenge_mode.dart     # placeholder
-│   │       random_mode.dart        # placeholder (a criar)
-│   │       duel_mode.dart          # placeholder (a criar)
 │   ├───data/
-│   │       banco_perguntas.dart
+│   │       banco_perguntas.dart  # Banco com as perguntas e alternativas
+│   ├───models/
+│   │       jogador.dart          # Modelo de jogador, XP e moedas
+│   │       pergunta.dart         # Modelo da pergunta e enum Dificuldade
+│   │       modo_jogo.dart        # Enum dos modos de jogo (ASCII)
+│   │       ranking.dart          # Modelo dos dados de ranking
+│   ├───services/
+│   │       quiz_service.dart     # Verificação de respostas e pontuação
+│   │       ranking_service.dart  # Persistência e exibição do ranking
 │   └───utils/
-│           ansi_colors.dart
-│           validacao.dart
-│           persistence.dart
+│           ansi_colors.dart      # Cores e estilização do terminal
+│           validacao.dart        # Validador de respostas (A-D)
+│           persistence.dart      # Leitor/escritor genérico de JSON
 │
 └───test/
-        quiz_service_test.dart
-        ranking_service_test.dart
-        survival_mode_test.dart
-        ...
+        dart_quiz_universe_test.dart
 ```
 
 ---
 
-## 🚀 Instalação
+## 🚀 Como Executar
 
-1. **Instale o Dart SDK** – siga as instruções oficiais ([dart.dev/get-dart](https://dart.dev/get-dart)) ou use um gerenciador de pacotes (`choco install dart-sdk -y` ou `scoop install dart`).
-2. **Clone o repositório** e abra o diretório do projeto:
-
+1. **Certifique-se de ter o Dart instalado:**
    ```bash
-   git clone <URL-DO-REPOSITORIO>
-   cd DART-QUIZ-UNIVERSE
+   dart --version
    ```
 
-3. **Instale as dependências**:
-
+2. **Obtenha as dependências:**
    ```bash
    dart pub get
    ```
 
-4. **(Opcional) Abra um terminal novo** para garantir que o comando `dart` esteja no `PATH`.
+3. **Verifique o código com o linter:**
+   ```bash
+   dart analyze
+   ```
+
+4. **Inicie o jogo:**
+   ```bash
+   dart run
+   ```
 
 ---
 
-## ▶️ Como usar
+## 🎮 Exemplo de Fluxo no Terminal
 
-```bash
-# Analisar o código
-dart analyze
+```text
+=== DART QUIZ UNIVERSE ===
+Digite seu nome: DevDart
 
-# Executar os testes
-dart test
+Escolha o modo de jogo:
+0 - Sair
+1 - Clássico (todas as perguntas)
+2 - Sobrevivência
+3 - Desafio
+4 - Aleatório
+5 - Duelo
+6 - Extra (placeholder)
+7 - Ver Ranking
+Opção: 7
 
-# Iniciar o quiz
-dart run bin/dart_quiz_universe.dart
+=== RANKING GERAL ===
+1º - DevDart | Pontos: 50 | XP: 50 | Moedas: 5
+2º - Ana | Pontos: 30 | XP: 30 | Moedas: 3
+=====================
+
+Pressione Enter para voltar ao menu...
 ```
-
-O programa solicitará o nome do jogador, a escolha do modo e então apresentará as perguntas.
 
 ---
 
 ## 🤝 Contribuição
 
-1. **Fork** o repositório.
-2. Crie uma branch para sua feature:
-
-   ```bash
-   git checkout -b minha-feature
-   ```
-
-3. Siga as diretrizes de estilo (`dart format .`, `dart analyze`).
-4. Atualize/adicione testes conforme necessário.
-5. Abra um **Pull Request** descrevendo as mudanças.
+1. Faça um Fork do projeto.
+2. Crie uma branch para sua funcionalidade: `git checkout -b feature/novo-modo`.
+3. Garanta que o código siga as boas práticas: `dart format .` e `dart analyze`.
+4. Envie suas alterações via Pull Request.
 
 ---
 
 ## 📄 Licença
 
-Este projeto está licenciado sob a **MIT License** – veja o arquivo `LICENSE` para detalhes.
-
----
-
-## 📧 Contato
-
-- **Autor:** *[Luã Hayalla]*
-- **E‑mail:** *<luanhayalla2.email@exemplo.com>*
-- **GitHub:** *<https://github.com/seu-usuario/DART-QUIZ-UNIVERSE>*
-
----
-
-*Desenvolvido com ❤️ usando Dart.*
+Este projeto está sob a licença **MIT**.

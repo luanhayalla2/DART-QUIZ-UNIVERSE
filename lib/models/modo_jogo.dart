@@ -1,7 +1,9 @@
 enum ModoJogo {
-  clássico,
-  sobrevivência,
+  classico,
+  sobrevivencia,
   desafio,
-  aleatório,
+  aleatorio,
   duelo,
+  extra,
 }
+

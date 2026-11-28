@@ -1,5 +1,4 @@
 import 'package:dart_quiz_universe/models/pergunta.dart';
-import 'package:dart_quiz_universe/models/jogador.dart';
 
 class QuizService {
   static bool verificarResposta(Pergunta pergunta, String resposta) {
